@@ -39,11 +39,17 @@
 
 ## Code review and pull requests
 
-- Run local formatting, tests, linters, and builds first, then run local
-  CodeRabbit review via the `code-review` skill before pushing or opening a PR.
-  GitHub PR CodeRabbit reviews have a strict hourly rate limit and long
-  cooldown, so only push once local review reports no actionable `critical`,
-  `major`, or `minor` issues.
+- For repositories under `repos/`, always run local formatting, tests, linters,
+  and builds first, then run a local `--fresh` CodeRabbit review via the
+  `code-review` skill **before every push** (both before the initial push /
+  opening a PR and after fixing review findings). Do not run CodeRabbit review
+  on the metarepository (`ai-metarepo`) itself. Never push unreviewed commits in
+  those repositories: only push once the local review on the exact commits to be
+  pushed reports no actionable `critical`, `major`, or `minor` issues. If the
+  local review rate limit is exhausted, stop and ask the user how to proceed
+  before pushing. GitHub PR CodeRabbit reviews have a strict hourly rate limit
+  and long cooldown, so catching everything locally first avoids wasting PR
+  review quota.
 - For branch review before pushing, run `coderabbit review --agent --fresh
   --base <main-branch> --committed --dir <repo>` (use `--uncommitted` for
   unstaged/staged local edits). Always pass `--fresh` after making fixes,
@@ -51,8 +57,8 @@
   than interrupting on heartbeats.
 - Triage findings carefully: fix real `critical`, `major`, and `minor` defects,
   verify `Question` items against the code rather than adding unnecessary
-  complexity, and cap local fix-and-re-review cycles at 1–2 passes once real
-  defects are resolved.
+  complexity, and re-run `--fresh` local review after fixes until no actionable
+  defects remain (avoiding unnecessary churn beyond 1–2 fix passes).
 - When inspecting GitHub PR feedback, check both inline review comments and
   `Additional comments` in the review body. If the PR reviewer is rate-limited,
   batch all fixes, verify them with local tests and local `code-review`, and
