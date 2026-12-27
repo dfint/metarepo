@@ -17,6 +17,9 @@
   or from the current branch.
 - Make changes and run the documented checks from the owning repository.
   For cross-repository work, verify each affected project and report the results.
+- When running `git` or other tools that support `-C <path>` against a nested
+  repository under `repos/`, pass `-C repos/<repo>` (for example,
+  `git -C repos/<repo> push`) instead of chaining `cd repos/<repo> && ...`.
 - When adding or updating repositories in the metarepo, keep `README.md`,
   `mise.toml` / `mise.extras.toml`, and `ai-metarepo.code-workspace` in sync.
 
