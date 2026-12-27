@@ -42,14 +42,16 @@
 - For repositories under `repos/`, always run local formatting, tests, linters,
   and builds first, then run a local `--fresh` CodeRabbit review via the
   `code-review` skill **before every push** (both before the initial push /
-  opening a PR and after fixing review findings). Do not run CodeRabbit review
-  on the metarepository (`ai-metarepo`) itself. Never push unreviewed commits in
-  those repositories: only push once the local review on the exact commits to be
-  pushed reports no actionable `critical`, `major`, or `minor` issues. If the
-  local review rate limit is exhausted, stop and ask the user how to proceed
-  before pushing. GitHub PR CodeRabbit reviews have a strict hourly rate limit
-  and long cooldown, so catching everything locally first avoids wasting PR
-  review quota.
+  opening a PR and before pushing updates to an existing PR). Local CodeRabbit
+  reviews are also rate-limited, so do not run them after every individual
+  change—batch all planned changes or fixes first and run the local review once
+  right before pushing. Do not run CodeRabbit review on the metarepository
+  (`ai-metarepo`) itself. Never push unreviewed commits in those repositories:
+  only push once the local review on the exact commits to be pushed reports no
+  actionable `critical`, `major`, or `minor` issues. If the local review rate
+  limit is exhausted, stop and ask the user how to proceed before pushing.
+  GitHub PR CodeRabbit reviews have a strict hourly rate limit and long
+  cooldown, so catching everything locally first avoids wasting PR review quota.
 - For branch review before pushing, run `coderabbit review --agent --fresh
   --base <main-branch> --committed --dir <repo>` (use `--uncommitted` for
   unstaged/staged local edits). Always pass `--fresh` after making fixes,
