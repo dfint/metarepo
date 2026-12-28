@@ -47,8 +47,11 @@
   `code-review` skill **before every push** (both before the initial push /
   opening a PR and before pushing updates to an existing PR). Local CodeRabbit
   reviews are also rate-limited, so do not run them after every individual
-  change—batch all planned changes or fixes first and run the local review once
-  right before pushing. Do not run CodeRabbit review on the metarepository
+  change or intermediate commit while still iterating—wait until all planned
+  changes/refactorings are complete and the user confirms it is time to review,
+  push, or open/update a PR, then run the local review once right before
+  pushing (unless the user explicitly asks for an earlier review). Do not run
+  CodeRabbit review on the metarepository
   (`ai-metarepo`) itself. Never push unreviewed commits in those repositories:
   only push once the local review on the exact commits to be pushed reports no
   actionable `critical`, `major`, or `minor` issues. If the local review rate
