@@ -22,6 +22,8 @@
   `git -C repos/<repo> push`) instead of chaining `cd repos/<repo> && ...`.
 - When adding or updating repositories in the metarepo, keep `README.md`,
   `mise.toml` / `mise.extras.toml`, and `ai-metarepo.code-workspace` in sync.
+- When asking the user to choose among alternatives, prefer interactive choice
+  buttons (for example, via `ask_question`) whenever possible.
 
 ## Translation backups and generated files
 
