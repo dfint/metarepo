@@ -72,3 +72,6 @@
   `Additional comments` in the review body. If the PR reviewer is rate-limited,
   batch all fixes, verify them with local tests and local `code-review`, and
   push once instead of pushing small incremental commits.
+- In PR titles and descriptions, explain **why** the changes are needed and what
+  user-visible problem or goal they address (for example, fixing a crash when
+  saving a world), not only the low-level implementation details.
