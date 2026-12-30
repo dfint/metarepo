@@ -15,6 +15,10 @@
   to the main branch and update it or commit on the current branch. If the user
   asks for a new branch, ask whether to create it from the updated main branch
   or from the current branch.
+- Never push directly to a repository's main branch (`main` or `master`) without
+  explicit user confirmation right before pushing (even if a skill or earlier
+  instruction mentions pushing to `main`). Always state which repository, branch,
+  and commit(s) will be pushed and wait for the user's confirmation.
 - Make changes and run the documented checks from the owning repository.
   For cross-repository work, verify each affected project and report the results.
 - When running `git` or other tools that support `-C <path>` against a nested
