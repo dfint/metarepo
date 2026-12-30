@@ -31,6 +31,7 @@ workspace instructions.
 | [installer](https://github.com/dfint/installer) | Installs and updates Dwarf Fortress localizations. |
 | [package-build](https://github.com/dfint/package-build) | Builds localization packages for manual installation. |
 | [df-steam-hook-rs](https://github.com/dfint/df-steam-hook-rs) | Replaces game text at runtime using CSV dictionaries. |
+| [postprocess-scripts](https://github.com/dfint/postprocess-scripts) | Provides Lua post-processing scripts for runtime translation. |
 | [update-data](https://github.com/dfint/update-data) | Provides update data for the installer. |
 | [autobuild](https://github.com/dfint/autobuild) | Builds CSV translation dictionaries for the runtime hook. |
 | [translations-backup](https://github.com/dfint/translations-backup) | Backs up translations from Transifex and supplies input to autobuild. |

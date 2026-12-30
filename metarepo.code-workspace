@@ -21,6 +21,10 @@
       "path": "repos/df-steam-hook-rs"
     },
     {
+      "name": "postprocess-scripts",
+      "path": "repos/postprocess-scripts"
+    },
+    {
       "name": "autobuild",
       "path": "repos/autobuild"
     },

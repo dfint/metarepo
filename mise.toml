@@ -6,6 +6,7 @@ min_version = "2026.12.3"
 "repos/installer" = { url = "https://github.com/dfint/installer.git" }
 "repos/package-build" = { url = "https://github.com/dfint/package-build.git" }
 "repos/df-steam-hook-rs" = { url = "https://github.com/dfint/df-steam-hook-rs.git" }
+"repos/postprocess-scripts" = { url = "https://github.com/dfint/postprocess-scripts.git" }
 "repos/update-data" = { url = "https://github.com/dfint/update-data.git" }
 "repos/autobuild" = { url = "https://github.com/dfint/autobuild.git" }
 "repos/translations-backup" = { url = "https://github.com/dfint/translations-backup.git" }
