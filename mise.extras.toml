@@ -1,5 +1,4 @@
 [bootstrap.repos]
 "repos/search_offsets" = { url = "https://github.com/dfint/search_offsets.git" }
 "repos/csv-bisect-gui" = { url = "https://github.com/dfint/csv-bisect-gui.git" }
-"repos/changetext-py" = { url = "https://github.com/dfint/changetext-py.git" }
 "repos/interactive_notebooks" = { url = "https://github.com/dfint/interactive_notebooks.git" }

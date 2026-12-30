@@ -75,10 +75,6 @@
     {
       "name": "csv-bisect-gui",
       "path": "repos/csv-bisect-gui"
-    },
-    {
-      "name": "changetext-py",
-      "path": "repos/changetext-py"
     }
   ],
   "settings": {}
