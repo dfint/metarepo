@@ -51,8 +51,9 @@
   changes/refactorings are complete and the user confirms it is time to review,
   push, or open/update a PR, then run the local review once right before
   pushing (unless the user explicitly asks for an earlier review). Do not run
-  CodeRabbit review on the metarepository
-  (`ai-metarepo`) itself. Never push unreviewed commits in those repositories:
+  CodeRabbit review on the metarepository (`ai-metarepo`) itself or on pure
+  version-bump commits (e.g. bumping `Cargo.toml`/`Cargo.lock` or `build.zig.zon`
+  for a release). Never push unreviewed commits in those repositories:
   only push once the local review on the exact commits to be pushed reports no
   actionable `critical`, `major`, or `minor` issues. If the local review rate
   limit is exhausted, stop and ask the user how to proceed before pushing.
