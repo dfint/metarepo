@@ -9,7 +9,7 @@ Use `.agents/skills/csv-bisect/scripts/csv_bisect.py` from the metarepository ro
 
 ## Commands
 
-Start a new bisection (preserves line `0` as the CSV header unless `--no-header` is passed, and writes raw bytes so CP866 is preserved):
+Start a new bisection (treats input and output CSV as headerless by default, so line `0` is a data row and no header is prepended; pass `--has-header` if a file has a header, and writes raw bytes so CP866 is preserved):
 
 ```bash
 python3 .agents/skills/csv-bisect/scripts/csv_bisect.py start <input.csv> <output.csv>
@@ -38,6 +38,6 @@ Pass `--state <path>` if running multiple independent bisections.
 2. Run `start <input.csv> <output.csv>` (for example `/tmp/bisect.csv`).
 3. On each step, patch the executable with `<output.csv>` (in-place `patch_executable` reads original bytes from the existing `.bak` automatically, so `restore_executable` is not needed between steps):
    - `df_translation_cli patch_executable --source "<exe>" --dictionary <output.csv>`
-4. Ask the user to test in-game and run `good` or `bad`.
+4. Ask the user to test in-game using a yes/no question (for example, `"Падает?"`, preferably via `ask_question` with `"Да"` / `"Нет"` buttons when available) and run `good` or `bad`.
 5. If a single-row confirmation returns `good` (or `saw_bad` never triggers), suspect a multi-row interaction or non-reproducible trigger and use `undo` to inspect earlier ranges.
 6. When finished, run `reset` and restore or re-patch the executable as needed.

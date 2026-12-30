@@ -98,7 +98,7 @@ def cmd_start(args: argparse.Namespace) -> int:
         raise SystemExit(f"Input CSV not found: {input_path}")
 
     lines = read_csv_lines(input_path)
-    has_header = not args.no_header
+    has_header = args.has_header
     lo = 1 if has_header else 0
     hi = len(lines)
     if hi <= lo:
@@ -273,7 +273,7 @@ def build_parser() -> argparse.ArgumentParser:
     start_p = sub.add_parser("start", help="Start a new bisection")
     start_p.add_argument("input_csv", help="Path to the full input CSV")
     start_p.add_argument("output_csv", help="Path to write candidate CSV slices")
-    start_p.add_argument("--no-header", action="store_true", help="Treat line 0 as a data row")
+    start_p.add_argument("--has-header", action="store_true", help="Treat line 0 as a CSV header row")
 
     sub.add_parser("good", help="Mark the current slice as passing (no crash/bug)")
     sub.add_parser("bad", help="Mark the current slice as failing (reproduced crash/bug)")
