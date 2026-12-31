@@ -28,6 +28,10 @@
   `mise.toml` / `mise.extras.toml`, and `ai-metarepo.code-workspace` in sync.
 - When asking the user to choose among alternatives, prefer interactive choice
   buttons (for example, via `ask_question`) whenever possible.
+- Whenever practical, after completing a stage of work, show the user concrete,
+  visible results of running the code (for example, sample filtered or kept
+  strings, newly translated or patched strings, or before/after counts) rather
+  than only describing the code changes.
 
 ## Translation backups and generated files
 
